@@ -1,5 +1,8 @@
 #include "Employee.h"
+#include "Menu.h"
 #include <iostream>
+#include <string>
+#include <limits>  
 #include"Stack.h"
 
 using namespace std;
@@ -24,17 +27,10 @@ Employee Employee::inputEmployee() {
   int age;
   int salary;
 
-  cout << "Enter Employee Name: ";
-  cin >> name;
-
-  cout << "Enter Employee Age: ";
-  cin >> age;
-
-  cout << "Enter Employee Salary: ";
-  cin >> salary;
-
-  cout << "Enter Employee Department: ";
-  cin >> department;
+  Menu::stringValidation(name, "Enter Employee Name: ");
+  Menu::integerValidation(age, "Enter Employee Age: ", 1, 120);
+  Menu::integerValidation(salary, "Enter Employee Salary: ", 1, 10000000);
+  Menu::stringValidation(department, "Enter Employee Department: ");
 
   return Employee(name, age, salary, department);
 }
@@ -42,8 +38,9 @@ Employee Employee::inputEmployee() {
 void Employee::addFixedNumber() {
   int count;
 
-  cout << "How many employees do you want to add? ";
-  cin >> count;
+  Menu::integerValidation(count,
+                          "How many employees do you want to add? ", 1,
+                          MAX_EMPLOYEES);
 
 
   Stack Employees(count);
@@ -86,7 +83,8 @@ void Employee::addUntilFinished() {
     count++;
 
     cout << "\nAdd another employee? (y/n): ";
-    cin >> choice;
+    cin>>choice;;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
   }
 
   cout << "\n========== Employees Created ==========\n";

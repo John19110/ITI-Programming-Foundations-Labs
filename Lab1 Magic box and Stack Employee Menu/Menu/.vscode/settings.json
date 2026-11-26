@@ -1,0 +1,15 @@
+{
+    "code-runner.runInTerminal": false,
+    "code-runner.executorMap": {
+        "cpp": "cd \"$workspaceRoot\" && run.cmd || (exit /b 1) || ./run.sh"
+    },
+    "code-runner.saveFileBeforeRun": true,
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    },
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    }
+}

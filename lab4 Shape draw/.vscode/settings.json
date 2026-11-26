@@ -1,0 +1,8 @@
+{
+    "code-runner.runInTerminal": true,
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.executorMap": {
+        "cpp": "Set-Location -LiteralPath \"$workspaceRoot\"; g++ -std=c++17 -I include src\\Main.cpp src\\Shape.cpp src\\Circle.cpp src\\Line.cpp src\\Square.cpp src\\Triangle.cpp -o Main.exe; if ($LASTEXITCODE -eq 0) { Start-Process -FilePath .\\Main.exe -WorkingDirectory \"$workspaceRoot\" }"
+    }
+}
